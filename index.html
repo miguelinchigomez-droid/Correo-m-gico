@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correo Mágico</title>
+<style>
+:root {
+  --navy:#172b4d;
+  --blue:#294d7b;
+  --gold:#d8b66d;
+  --cream:#fffaf0;
+  --ink:#26344b;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#edf1f7;
+  color:var(--ink);
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:20px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.logo {
+  font-family:Georgia,serif;
+  font-size:27px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+nav {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+nav a {
+  color:white;
+  text-decoration:none;
+  padding:10px 13px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:bold;
+}
+nav a:hover { background:#ffffff22; }
+.hero {
+  text-align:center;
+  padding:30px 15px 20px;
+}
+.hero h1 {
+  font-family:Georgia,serif;
+  font-size:34px;
+  margin:0 0 8px;
+  color:var(--navy);
+}
+.hero p { color:#64738a; }
+main {
+  max-width:1250px;
+  margin:0 auto;
+  padding:10px 20px 35px;
+}
+.workspace {
+  display:grid;
+  grid-template-columns:minmax(320px,1fr) minmax(320px,1fr);
+  gap:20px;
+  align-items:start;
+}
+.panel {
+  background:white;
+  padding:22px;
+  border-radius:17px;
+  box-shadow:0 5px 25px #172b4d12;
+}
+h2 {
+  margin-top:0;
+  font-family:Georgia,serif;
+  color:var(--navy);
+}
+label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin:14px 0 6px;
+}
+input,select,textarea {
+  display:block;
+  width:100%;
+  padding:12px;
+  border:1px solid #d5dce7;
+  border-radius:9px;
+  font:inherit;
+  background:white;
+  color:var(--ink);
+}
+textarea {
+  min-height:170px;
+  resize:vertical;
+  line-height:1.6;
+}
+input:focus,textarea:focus,select:focus {
+  outline:2px solid #91afd7;
+  border-color:var(--blue);
+}
+button {
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:11px 15px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 3px 5px 0;
+}
+button:hover { filter:brightness(1.12); }
+.secondary {
+  background:#e9eef6;
+  color:var(--navy);
+}
+.gold { background:#ad843c; }
+.buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:12px;
+}
+.paper {
+  background:var(--cream);
+  border:8px double var(--gold);
+  border-radius:8px;
+  padding:35px;
+  min-height:590px;
+  box-shadow:0 7px 25px #172b4d18;
+  position:relative;
+  overflow-wrap:anywhere;
+}
+.paper h2 {
+  text-align:center;
+  font-size:27px;
+  color:#98722e;
+  margin:5px 0 28px;
+}
+.paper .to {
+  font-family:Georgia,serif;
+  font-size:19px;
+  font-weight:bold;
+}
+#previewText {
+  white-space:pre-wrap;
+  line-height:1.8;
+  min-height:230px;
+  overflow-wrap:anywhere;
+}
+#previewImage {
+  display:block;
+  max-width:100%;
+  max-height:220px;
+  margin:18px auto;
+  border-radius:10px;
+}
+.signature {
+  text-align:right;
+  font-family:Georgia,serif;
+  margin-top:30px;
+  line-height:1.7;
+}
+.section {
+  margin-top:25px;
+  scroll-margin-top:20px;
+}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.idea {
+  background:white;
+  border:1px solid #dfe5ee;
+  border-radius:12px;
+  padding:16px;
+}
+.idea strong { color:var(--navy); }
+.contact {
+  background:var(--navy);
+  color:white;
+  padding:25px;
+  border-radius:16px;
+}
+.contact h2 { color:white; }
+.contact a { color:#f1d99f; }
+.small { font-size:12px; color:#718096; }
+footer {
+  text-align:center;
+  padding:25px;
+  color:#718096;
+}
+@media(max-width:800px) {
+  .workspace { grid-template-columns:1fr; }
+  header { justify-content:center; text-align:center; }
+  nav { justify-content:center; }
+  .cards { grid-template-columns:1fr; }
+  .hero h1 { font-size:27px; }
+  .paper { min-height:450px; padding:24px; }
+}
+@media print {
+  body { background:white; }
+  header,.hero,.editor,.section,footer { display:none!important; }
+  main { padding:0; }
+  .workspace { display:block; }
+  .paper { box-shadow:none; min-height:95vh; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✉️ CORREO MÁGICO</div>
+  <nav>
+    <a href="#contacto">CONTACTO</a>
+    <a href="#editor" onclick="setRecipient('Los Reyes Magos')">REYES MAGOS</a>
+    <a href="#editor" onclick="setRecipient('Papá Noel')">PAPÁ NOEL</a>
+    <a href="#ideas">IDEAS</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Tu carta, tu magia ✨</h1>
+  <p>Diseña una carta única para esta Navidad.</p>
+</div>
+
+<main>
+<div class="workspace">
+
+<section class="panel editor" id="editor">
+  <h2>🎨 Diseña tu carta</h2>
+
+  <label>¿A quién quieres escribir?</label>
+  <select id="recipient">
+    <option value="Los Reyes Magos">👑 Los Reyes Magos</option>
+    <option value="Papá Noel">🎅 Papá Noel</option>
+  </select>
+
+  <label>Tu nombre</label>
+  <input id="name" type="text" placeholder="Escribe aquí tu nombre">
+
+  <label>Tu ciudad (opcional)</label>
+  <input id="city" type="text" placeholder="¿Desde dónde escribes?">
+
+  <label>Escribe tu carta</label>
+  <textarea id="message" placeholder="Queridos Reyes Magos..."></textarea>
+
+  <label>Tipo de letra</label>
+  <select id="font">
+    <option value="Georgia">Elegante</option>
+    <option value="Arial">Moderna</option>
+    <option value="cursive">Manuscrita</option>
+    <option value="Trebuchet MS">Redondeada</option>
+    <option value="monospace">Máquina de escribir</option>
+  </select>
+
+  <label>Tamaño de letra</label>
+  <input id="size" type="range" min="12" max="26" value="17">
+
+  <label>Color de letra</label>
+  <input id="ink" type="color" value="#294d7b">
+
+  <label>Fondo de papel</label>
+  <select id="background">
+    <option value="#fffaf0">Crema clásico</option>
+    <option value="#edf5ff">Azul invierno</option>
+    <option value="#f0f8ef">Verde Navidad</option>
+    <option value="#fff0f0">Rosa suave</option>
+    <option value="#fff4d9">Dorado</option>
+    <option value="#ffffff">Blanco</option>
+  </select>
+
+  <label>Marco de la carta</label>
+  <select id="frame">
+    <option value="double">Doble elegante</option>
+    <option value="solid">Clásico</option>
+    <option value="dashed">Discontinuo</option>
+    <option value="dotted">Punteado</option>
+  </select>
+
+  <label>Decoraciones</label>
+  <div class="buttons">
+    <button class="secondary" onclick="addSticker('⭐')">⭐</button>
+    <button class="secondary" onclick="addSticker('🎄')">🎄</button>
+    <button class="secondary" onclick="addSticker('❄️')">❄️</button>
+    <button class="secondary" onclick="addSticker('🎁')">🎁</button>
+    <button class="secondary" onclick="addSticker('✨')">✨</button>
+    <button class="secondary" onclick="addSticker('❤️')">❤️</button>
+  </div>
+
+  <label>Añadir una imagen de tu galería</label>
+  <input id="imageUpload" type="file" accept="image/*">
+
+  <div class="buttons">
+    <button class="secondary" onclick="searchGoogle()">🔎 Imágenes de Google</button>
+    <button class="secondary" onclick="searchPinterest()">📌 Pinterest</button>
+  </div>
+
+  <p class="small">Para usar una imagen de Google, guárdala en tu dispositivo y selecciónala desde la galería.</p>
+
+  <div class="buttons">
+    <button onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+    <button class="secondary" onclick="downloadLetter()">⬇️ Descargar carta</button>
+    <button class="secondary" onclick="resetLetter()">↻ Reiniciar</button>
+  </div>
+</section>
+
+<section class="paper" id="paper">
+  <h2 id="paperTitle">👑 Mi carta mágica 👑</h2>
+  <p class="to" id="greeting">Queridos Reyes Magos:</p>
+  <p id="previewText">Aquí aparecerá lo que escribas...</p>
+  <img id="previewImage" alt="Imagen de mi carta" hidden>
+  <div class="signature" id="signature">Con cariño,<br>Tu nombre</div>
+</section>
+
+</div>
+
+<section class="section panel" id="ideas">
+  <h2>💡 Ideas para tu carta</h2>
+  <p>¿No sabes qué escribir? Prueba estas ideas:</p>
+  <div class="cards">
+    <div class="idea">
+      <strong>🎁 Lista de deseos</strong>
+      <p>Escribe los regalos que te gustaría recibir.</p>
+      <button class="secondary" onclick="insertText('Me gustaría pedir estos regalos:\n1. \n2. \n3. ')">Añadir idea</button>
+    </div>
+    <div class="idea">
+      <strong>⭐ Cómo ha ido el año</strong>
+      <p>Cuenta algo que hayas aprendido o conseguido.</p>
+      <button class="secondary" onclick="insertText('Este año he aprendido que... ')">Añadir idea</button>
+    </div>
+    <div class="idea">
+      <strong>❤️ Un deseo especial</strong>
+      <p>Escribe un deseo bonito para tu familia o amigos.</p>
+      <button class="secondary" onclick="insertText('Mi deseo especial para esta Navidad es... ')">Añadir idea</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>📌 Inspírate con otras cartas</h2>
+    <p>Descubre ejemplos y estilos para crear la tuya.</p>
+    <button onclick="searchPinterest()">Ver ideas en Pinterest</button>
+    <button class="secondary" onclick="searchGoogle()">Ver imágenes en Google</button>
+  </div>
+</section>
+
+<section class="section contact" id="contacto">
+  <h2>📬 CONTACTO</h2>
+  <p>¿Te ha gustado Correo Mágico? ¿Qué cambiarías?</p>
+  <p>Escríbenos a:</p>
+  <p><a href="mailto:loshermanosespanoles97@gmail.com">loshermanosespanoles97@gmail.com</a></p>
+
+  <label for="rating">¿Cuánto te ha gustado?</label>
+  <select id="rating">
+    <option value="5 estrellas">⭐⭐⭐⭐⭐ Me encanta</option>
+    <option value="4 estrellas">⭐⭐⭐⭐ Muy bien</option>
+    <option value="3 estrellas">⭐⭐⭐ Está bien</option>
+    <option value="2 estrellas">⭐⭐ Necesita mejoras</option>
+    <option value="1 estrella">⭐ No me ha gustado</option>
+  </select>
+
+  <label for="suggestion">¿Qué te gustaría que cambiáramos?</label>
+  <textarea id="suggestion" placeholder="Escribe tu opinión o una idea nueva..."></textarea>
+
+  <button class="gold" onclick="sendFeedback()">Enviar opinión por Gmail</button>
+  <p class="small" style="color:#dce5f2">Se abrirá tu aplicación de correo con el mensaje preparado. Tendrás que pulsar Enviar.</p>
+</section>
+
+</main>
+
+<footer>
+  ✨ CORREO MÁGICO · Una Navidad llena de ilusión ✨
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const fields = [
+  "recipient","name","city","message",
+  "font","size","ink","background","frame"
+];
+
+function updatePreview() {
+  const recipient = $("recipient").value;
+  const name = $("name").value.trim();
+  const city = $("city").value.trim();
+  const message = $("message").value;
+
+  $("paperTitle").textContent =
+    recipient === "Papá Noel"
+      ? "🎅 Mi carta para Papá Noel 🎅"
+      : "👑 Mi carta a los Reyes Magos 👑";
+
+  $("greeting").textContent = "Queridos " + recipient + ":";
+
+  $("previewText").textContent =
+    message || "Aquí aparecerá lo que escribas...";
+
+  $("signature").textContent = "";
+
+  const signature = document.createElement("div");
+  signature.textContent = "Con cariño,";
+  $("signature").appendChild(signature);
+
+  const nameLine = document.createElement("div");
+  nameLine.textContent = name || "Tu nombre";
+  $("signature").appendChild(nameLine);
+
+  if (city) {
+    const cityLine = document.createElement("div");
+    cityLine.textContent = city;
+    cityLine.style.fontSize = "12px";
+    $("signature").appendChild(cityLine);
+  }
+
+  $("previewText").style.fontFamily = $("font").value;
+  $("previewText").style.fontSize = $("size").value + "px";
+  $("previewText").style.color = $("ink").value;
+
+  $("paper").style.background = $("background").value;
+  $("paper").style.borderStyle = $("frame").value;
+}
+
+fields.forEach(id => {
+  $(id).addEventListener("input", updatePreview);
+  $(id).addEventListener("change", updatePreview);
+});
+
+function setRecipient(value) {
+  $("recipient").value = value;
+  updatePreview();
+}
+
+function addSticker(symbol) {
+  const box = $("message");
+  const start = box.selectionStart;
+  const end = box.selectionEnd;
+
+  box.value =
+    box.value.substring(0,start) +
+    symbol +
+    box.value.substring(end);
+
+  box.focus();
+  box.selectionStart = box.selectionEnd = start + symbol.length;
+  updatePreview();
+}
+
+function insertText(text) {
+  const box = $("message");
+  const start = box.selectionStart;
+  const end = box.selectionEnd;
+
+  box.value =
+    box.value.substring(0,start) +
+    text +
+    box.value.substring(end);
+
+  box.focus();
+  box.selectionStart = box.selectionEnd = start + text.length;
+  updatePreview();
+}
+
+$("imageUpload").addEventListener("change", function(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Selecciona un archivo de imagen.");
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    $("previewImage").src = e.target.result;
+    $("previewImage").hidden = false;
+  };
+  reader.readAsDataURL(file);
+});
+
+function searchGoogle() {
+  window.open(
+    "https://www.google.com/search?tbm=isch&q=decoracion+cartas+navidad",
+    "_blank"
+  );
+}
+
+function searchPinterest() {
+  window.open(
+    "https://www.pinterest.com/search/pins/?q=christmas%20letter%20ideas",
+    "_blank"
+  );
+}
+
+function sendFeedback() {
+  const rating = $("rating").value;
+  const suggestion = $("suggestion").value.trim();
+
+  const subject = encodeURIComponent("Opinión sobre Correo Mágico");
+  const body = encodeURIComponent(
+    "Hola:\n\nMi valoración de Correo Mágico: " + rating +
+    "\n\nMi opinión o propuesta:\n" + (suggestion || "No he escrito ninguna sugerencia.") +
+    "\n\n¡Gracias!"
+  );
+
+  window.location.href =
+    "mailto:loshermanosespanoles97@gmail.com?subject=" +
+    subject + "&body=" + body;
+}
+
+function downloadLetter() {
+  const paper = $("paper");
+  const html = `
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+      <meta charset="UTF-8">
+      <title>Mi carta mágica</title>
+      <style>
+        body { font-family:Georgia,serif; padding:35px; }
+        .paper { border:8px double #d8b66d; padding:35px; }
+        #previewText { white-space:pre-wrap; line-height:1.8; }
+        img { max-width:100%; max-height:220px; }
+      </style>
+    </head>
+    <body>
+      ${paper.outerHTML}
+    </body>
+    </html>`;
+
+  const blob = new Blob([html], {type:"text/html;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "mi-carta-magica.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function resetLetter() {
+  $("name").value = "";
+  $("city").value = "";
+  $("message").value = "";
+  $("recipient").value = "Los Reyes Magos";
+  $("font").value = "Georgia";
+  $("size").value = "17";
+  $("ink").value = "#294d7b";
+  $("background").value = "#fffaf0";
+  $("frame").value = "double";
+  $("imageUpload").value = "";
+  $("previewImage").src = "";
+  $("previewImage").hidden = true;
+  updatePreview();
+}
+
+updatePreview();
+</script>
+</body>
+</html>
